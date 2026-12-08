@@ -1,0 +1,41 @@
+<Window xmlns="https://github.com/avaloniaui"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+		xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+		mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+		x:Class="SoftwareProjectManagementApp.LoginWindow"
+		Title="SoftwareProjectManagementApp">
+
+	<Grid RowDefinitions="*, *">
+
+		<!-- Display page headings -->
+		<Grid Grid.Row="0" RowDefinitions="*, Auto, Auto, *">
+			<TextBlock Grid.Row="1" Text="Software Project Management App" 
+				TextAlignment="Center" Margin="0,0,0,24" Classes="Heading" />
+			<TextBlock Grid.Row="2" Text="Admin Login" TextAlignment="Center" 
+				Classes="Paragraph" />
+		</Grid>
+
+		<!-- Display username and password -->
+		<Grid Grid.Row="1" RowDefinitions="*, Auto, Auto, Auto, *, *, *, *" ColumnDefinitions="*, Auto, Auto, *">
+			<!-- Labels -->
+			<TextBlock Text="User: " Grid.Row="1" Grid.Column="1" 
+				Classes="Paragraph" Margin="12" VerticalAlignment="Center" />
+			<TextBlock Text="Password: " Grid.Row="2" Grid.Column="1" 
+				Classes="Paragraph" Margin="12" VerticalAlignment="Center" />
+
+			<!-- Text input boxes -->
+			<TextBox Grid.Row="1" Grid.Column="2" Width="400" Margin="12" 
+				Classes="InputBox" />
+			<TextBox Grid.Row="2" Grid.Column="2" Width="400" Margin="12"
+				PasswordChar="●" Classes="InputBox" />
+			<Button Grid.Row="3" Grid.Column="2" Content="Confim" Margin="12" 
+				HorizontalAlignment="Right" VerticalAlignment="Center" 
+				FontSize="16" />
+			
+		</Grid>
+
+	</Grid>
+
+		
+</Window>

@@ -1,0 +1,12 @@
+<Styles xmlns="https://github.com/avaloniaui">
+	<Style Selector="TextBlock.Heading">
+		<Setter Property="FontSize" Value="28" />
+		<Setter Property="FontWeight" Value="Bold" />
+	</Style>
+	<Style Selector="TextBlock.Paragraph">
+		<Setter Property="FontSize" Value="18" />
+	</Style>
+	<Style Selector="TextBox.InputBox">
+		<Setter Property="FontSize" Value="16" />
+	</Style>
+</Styles>

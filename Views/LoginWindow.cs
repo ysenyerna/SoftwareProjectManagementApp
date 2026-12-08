@@ -2,9 +2,9 @@ using Avalonia.Controls;
 
 namespace SoftwareProjectManagementApp;
 
-public partial class MainWindow : Window
+public partial class LoginWindow : Window
 {
-    public MainWindow()
+    public LoginWindow()
     {
         InitializeComponent();
     }
