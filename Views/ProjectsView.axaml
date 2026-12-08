@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="SoftwareProjectManagementApp.ProjectsView">
+
+	<Grid RowDefinitions="60, *">
+		<!-- Navigation bar -->
+		<Border BorderThickness="0,0,0,2" BorderBrush="Gray">
+			<Panel>
+				<StackPanel Orientation="Horizontal" Spacing="16">
+					<Ellipse Width="35" Height="35" Stroke="Black" StrokeThickness="2" VerticalAlignment="Center" Margin="15, 0,0,0" />
+					<TextBlock VerticalAlignment="Center" Text="admin" Classes="Paragraph" />
+				</StackPanel>
+
+				<StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+					<Button Classes="TabButton">
+						<TextBlock Text="Finances" HorizontalAlignment="Center" VerticalAlignment="Center" />
+					</Button>
+					<Button Classes="TabButton TabButtonSelected">
+						<TextBlock Text="Projects" HorizontalAlignment="Center" VerticalAlignment="Center" />
+					</Button>
+				</StackPanel>
+			</Panel>
+		</Border>
+
+
+		<!-- Content -->
+		<Grid Grid.Row="1" ColumnDefinitions="250, *">
+			<Border BorderThickness="0,0,2,0" BorderBrush="Gray">
+				<StackPanel Grid.Column="0" Spacing="8">
+					<TextBlock HorizontalAlignment="Center" Margin="16" Text="Filters" Classes="Heading" />
+				</StackPanel>
+			</Border>
+		</Grid>
+
+		
+	</Grid>
+
+</UserControl>
