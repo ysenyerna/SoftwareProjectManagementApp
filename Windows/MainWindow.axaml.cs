@@ -16,7 +16,7 @@ public partial class MainWindow : Window
 		_current = this;
 
 		// Initialize the application on the login view
-		Content = new ProjectDetailsView();
+		Content = new LoginView();
     }
 
 	public static MainWindow GetCurrent()
