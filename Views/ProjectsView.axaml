@@ -2,37 +2,57 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+
+			 xmlns:views="using:SoftwareProjectManagementApp.Controls"
              x:Class="SoftwareProjectManagementApp.ProjectsView">
 
 	<Grid RowDefinitions="60, *">
 		<!-- Navigation bar -->
-		<Border BorderThickness="0,0,0,2" BorderBrush="Gray">
-			<Panel>
-				<StackPanel Orientation="Horizontal" Spacing="16">
-					<Ellipse Width="35" Height="35" Stroke="Black" StrokeThickness="2" VerticalAlignment="Center" Margin="15, 0,0,0" />
-					<TextBlock VerticalAlignment="Center" Text="admin" Classes="Paragraph" />
-				</StackPanel>
+		<views:NavBar Name="NavBar" />
 
-				<StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-					<Button Classes="TabButton">
-						<TextBlock Text="Finances" HorizontalAlignment="Center" VerticalAlignment="Center" />
-					</Button>
-					<Button Classes="TabButton TabButtonSelected">
-						<TextBlock Text="Projects" HorizontalAlignment="Center" VerticalAlignment="Center" />
-					</Button>
-				</StackPanel>
-			</Panel>
-		</Border>
 
 
 		<!-- Content -->
-		<Grid Grid.Row="1" ColumnDefinitions="250, *">
-			<Border BorderThickness="0,0,2,0" BorderBrush="Gray">
-				<StackPanel Grid.Column="0" Spacing="8">
-					<TextBlock HorizontalAlignment="Center" Margin="16" Text="Filters" Classes="Heading" />
-				</StackPanel>
+		<Grid Grid.Row="1" ColumnDefinitions="300, *">
+			<!-- Filters Sidebar -->
+			<Border Grid.Column="0" BorderThickness="0,0,1,0" BorderBrush="Gray">
+				<Grid RowDefinitions="*, Auto">
+					<StackPanel Spacing="8">
+						<TextBlock HorizontalAlignment="Center" Margin="16" Text="Filters" Classes="Heading2" />
+						<!-- Search filter -->
+						<Grid Grid.ColumnDefinitions="Auto, *">
+							<TextBlock Classes="Paragraph" Text="Search: " VerticalAlignment="Center" Margin="18,12,0,12" />
+							<TextBox Grid.Column="1" Classes="InputBox" Margin="12,12,18,12" />
+						</Grid>
+						<!-- Status filter -->
+						<TextBlock Classes="Paragraph" Text="Status: " VerticalAlignment="Center" Margin="18,12,0,6" />
+						<CheckBox  Content="Ongoing" Classes="FilterCheck" />
+						<CheckBox  Content="Finished" Classes="FilterCheck" />
+						<CheckBox  Content="Cancelled" Classes="FilterCheck" />
+						<CheckBox  Content="Paused" Classes="FilterCheck" />
+
+					</StackPanel>
+					<!-- Display info at the bottom of the side bar -->
+					<Border Grid.Row="1" BorderThickness="0,1,0,0" BorderBrush="Gray">
+						<TextBlock Text="5/20 projects displayed" HorizontalAlignment="Right" Padding="7" />
+					</Border>
+				</Grid>
 			</Border>
+		
+			<!-- Main Content -->
+			<Grid Grid.Column="1" RowDefinitions="70, *" >
+				<Border Grid.Row="0" BorderThickness="0,0,0,1" BorderBrush="Gray">
+					<TextBlock Text="Project List" Classes="Heading2" 
+						VerticalAlignment="Center" HorizontalAlignment="Center" />
+				</Border>
+				<!-- List projects inside scroll container -->
+				<ScrollViewer Grid.Row="1">
+					<StackPanel Name="ProjectListContainer">
+
+					</StackPanel>
+				</ScrollViewer>
+			</Grid>
+
 		</Grid>
 
 		

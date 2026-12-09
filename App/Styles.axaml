@@ -3,6 +3,10 @@
 		<Setter Property="FontSize" Value="28" />
 		<Setter Property="FontWeight" Value="Bold" />
 	</Style>
+	<Style Selector="TextBlock.Heading2">
+		<Setter Property="FontSize" Value="24" />
+		<Setter Property="FontWeight" Value="SemiBold" />
+	</Style>
 	<Style Selector="TextBlock.Paragraph">
 		<Setter Property="FontSize" Value="18" />
 	</Style>
@@ -19,5 +23,10 @@
 	<Style Selector="Button.TabButtonSelected">
 		<Setter Property="BorderThickness" Value="2,2,2,0" />
 		<Setter Property="BorderBrush" Value="{DynamicResource SystemFillColorNeutral}" />
+	</Style>
+
+	<Style Selector="CheckBox.FilterCheck">
+		<Setter Property="Margin" Value="24,0,0,0" />
+		<Setter Property="FontSize" Value="16" />
 	</Style>
 </Styles>

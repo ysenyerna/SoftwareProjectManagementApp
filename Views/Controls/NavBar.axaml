@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             x:Class="SoftwareProjectManagementApp.Controls.NavBar">
+
+	<Border BorderThickness="0,0,0,2" BorderBrush="Gray">
+		<Panel>
+			<!-- Display user-->
+			<StackPanel Orientation="Horizontal" Spacing="16">
+				<Ellipse Width="35" Height="35" Stroke="Black" StrokeThickness="2" VerticalAlignment="Center" Margin="15, 0,0,0" />
+				<TextBlock VerticalAlignment="Center" Text="user" Classes="Paragraph" />
+			</StackPanel>
+
+			<!-- Tabs -->
+			<StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+				<Button Classes="TabButton" Name="FinancesTab">
+					<TextBlock Text="Finances" HorizontalAlignment="Center" VerticalAlignment="Center" />
+				</Button>
+				<Button Classes="TabButton" Name="ProjectsTab">
+					<TextBlock Text="Projects" HorizontalAlignment="Center" VerticalAlignment="Center" />
+				</Button>
+			</StackPanel>
+		</Panel>
+	</Border>
+
+</UserControl>
