@@ -29,7 +29,7 @@ public class LoginViewModel
 		}
 		
 		// Open the main application
-		MainWindow.GetCurrent().Content = new ProjectsView();
+		MainWindow.SwitchToFinancesView();
 	}
 
 }

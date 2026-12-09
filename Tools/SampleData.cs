@@ -4,6 +4,7 @@ using System.Linq;
 using Microsoft.EntityFrameworkCore;
 using SoftwareProjectManagementApp.Models;
 
+// Class that fills the database with sample data, used for testing
 public static class SampleData
 {
 	public static void CreateSampleData()

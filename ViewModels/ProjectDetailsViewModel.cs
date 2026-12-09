@@ -1,0 +1,50 @@
+using System;
+using System.Linq;
+using SoftwareProjectManagementApp.Controls;
+using SoftwareProjectManagementApp.Models;
+using SoftwareProjectManagementApp.Views;
+
+namespace SoftwareProjectManagementApp.ViewModels;
+
+public class ProjectDetailsViewModel
+{
+	private readonly ProjectDetailsView _view;
+	private readonly Project _project;
+
+	public ProjectDetailsViewModel(ProjectDetailsView view, Project project)
+	{
+		_project = project;
+		_view = view;
+		UpdateDetails();
+
+	}
+
+
+	public void UpdateDetails()
+	{
+		_view.ProjectNameLabel.Text = _project.ProjectName + " - Details";
+		_view.ProjectDescriptionLabel.Text = "Description: " + _project.Description;
+
+		using var db = new AppDbContext();
+		
+		var contributions = db.Contributions.ToList().Where(c => c.ProjectId == _project.Id).OrderByDescending(c => c.Date);
+		_view.TotalContributionsLabel.Text = "Total Contributions: " + contributions.Count();
+		_view.TotalContributorsLabel.Text = "Total Contributors: " + contributions.Select(c => c.DeveloperId).Distinct().Count();
+
+		// Create contribution list
+		_view.ContributionsListContainer.Children.Clear();
+		foreach (var con in contributions)
+		{
+			var dev = db.Developers.ToList().FirstOrDefault(d => d.Id == con.DeveloperId);
+			if (dev is null)
+				continue;
+
+			var item = new ContributionListItem();
+			item.ContributorNameLabel.Text = dev.Name;
+			item.EmailLabel.Text = dev.Email;
+			item.DateLabel.Text = con.Date.ToString("dd/MM/yy");
+			_view.ContributionsListContainer.Children.Add(item);
+		}
+	}
+	
+}

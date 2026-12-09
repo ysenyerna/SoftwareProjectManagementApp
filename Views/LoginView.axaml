@@ -4,8 +4,8 @@
 		xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 
 		xmlns:vm="using:SoftwareProjectManagementApp.ViewModels"
-		x:Class="SoftwareProjectManagementApp.Views.LoginView"
-		x:DataType="vm:LoginViewModel">
+		x:DataType="vm:LoginViewModel"
+		x:Class="SoftwareProjectManagementApp.Views.LoginView">
 
 	<Grid RowDefinitions="*, *">
 

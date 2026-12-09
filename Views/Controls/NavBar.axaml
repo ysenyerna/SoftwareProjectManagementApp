@@ -9,7 +9,7 @@
 			<!-- Display user-->
 			<StackPanel Orientation="Horizontal" Spacing="16">
 				<Ellipse Width="35" Height="35" Stroke="Black" StrokeThickness="2" VerticalAlignment="Center" Margin="15, 0,0,0" />
-				<TextBlock VerticalAlignment="Center" Text="user" Classes="Paragraph" />
+				<TextBlock VerticalAlignment="Center" Classes="Paragraph" Name="UsernameDisplay" />
 			</StackPanel>
 
 			<!-- Tabs -->

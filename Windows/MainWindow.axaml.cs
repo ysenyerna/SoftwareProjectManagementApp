@@ -19,8 +19,11 @@ public partial class MainWindow : Window
 		//SampleData.CreateSampleData();
 		//SampleData.DisplayDataToConsole();
 
-		// Initialize the application on the login view
-		Content = new LoginView();
+		// TEMP: Log in the user automatically for testing
+		Users.CurrentUser = new User() { Username = "test user", PasswordHash = [], PasswordSalt = [] };
+
+		// Initialize the application
+		SwitchToFinancesView();
     }
 
 	public static MainWindow GetCurrent()
@@ -53,11 +56,11 @@ public partial class MainWindow : Window
 		}
 	}
 
-	public static void SwitchToProjectDetailsView()
+	public static void SwitchToProjectDetailsView(Project project)
 	{
 		if (Users.IsUserAuthorized())
 		{
-			GetCurrent().Content = new ProjectDetailsView();
+			GetCurrent().Content = new ProjectDetailsView(project);
 		}
 		else
 		{

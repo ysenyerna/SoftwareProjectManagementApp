@@ -1,0 +1,20 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+
+	x:Class="SoftwareProjectManagementApp.Controls.ContributionListItem">
+
+	<Border HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Padding="10"
+		BorderThickness="0,0,0,1" BorderBrush="Gray">
+		<Grid ColumnDefinitions="*, Auto">
+			<Grid RowDefinitions="*,*">
+				<TextBlock Name="ContributorNameLabel" VerticalAlignment="Center" Classes="Paragraph" />
+				<TextBlock Grid.Row="1" Name="EmailLabel" VerticalAlignment="Center" Classes="SmallText" />
+			</Grid>
+			<TextBlock Grid.Column="1" Name="DateLabel" VerticalAlignment="Center" 
+				HorizontalAlignment="Right" Classes="Paragraph" />
+		</Grid>
+	</Border>
+
+</UserControl>
