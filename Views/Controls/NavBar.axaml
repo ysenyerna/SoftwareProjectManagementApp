@@ -14,10 +14,10 @@
 
 			<!-- Tabs -->
 			<StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-				<Button Classes="TabButton" Name="FinancesTab">
+				<Button Classes="TabButton" Name="FinancesTab" Click="OnFinancesTabClicked">
 					<TextBlock Text="Finances" HorizontalAlignment="Center" VerticalAlignment="Center" />
 				</Button>
-				<Button Classes="TabButton" Name="ProjectsTab">
+				<Button Classes="TabButton" Name="ProjectsTab" Click="OnProjectsTabClicked">
 					<TextBlock Text="Projects" HorizontalAlignment="Center" VerticalAlignment="Center" />
 				</Button>
 			</StackPanel>

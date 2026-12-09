@@ -1,7 +1,7 @@
 using Avalonia.Controls;
 using SoftwareProjectManagementApp.ViewModels;
 
-namespace SoftwareProjectManagementApp;
+namespace SoftwareProjectManagementApp.Views;
 
 public partial class LoginView : UserControl
 {

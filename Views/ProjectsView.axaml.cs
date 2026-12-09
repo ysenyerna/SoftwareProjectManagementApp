@@ -3,7 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 using SoftwareProjectManagementApp.Controls;
 
-namespace SoftwareProjectManagementApp;
+namespace SoftwareProjectManagementApp.Views;
 
 public partial class ProjectsView : UserControl
 {

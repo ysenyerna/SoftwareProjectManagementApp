@@ -8,6 +8,10 @@ public static class Users
 	public static User? CurrentUser;
 
 
+	public static bool IsUserAuthorized()
+	{
+		return CurrentUser != null;
+	}
 
 	// Check if a username and password are valid
 	public static bool AuthenticateUser(string user, string pass)
