@@ -15,6 +15,10 @@ public partial class MainWindow : Window
 		InitializeComponent();
 		_current = this;
 
+		// Generate sample data for testing
+		//SampleData.CreateSampleData();
+		//SampleData.DisplayDataToConsole();
+
 		// Initialize the application on the login view
 		Content = new LoginView();
     }

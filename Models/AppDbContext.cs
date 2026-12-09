@@ -1,11 +1,46 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using Microsoft.EntityFrameworkCore;
 
 namespace SoftwareProjectManagementApp.Models;
 public class AppDbContext : DbContext
 {
+	// Users table
     public DbSet<User> Users => Set<User>();
+
+	// Projects and developers
+    public DbSet<Project> Projects => Set<Project>();
+	public DbSet<Contribution> Contributions => Set<Contribution>();
+	public DbSet<Developer> Developers => Set<Developer>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder options)
         => options.UseSqlite("Data Source=data/database.db");
 }
 
+// Object that represents represent a software project
+public class Project
+{
+	public int Id { get; set; }
+	[MaxLength(50)] public required string ProjectName { get; set; }
+	[MaxLength(300)] public required string Description { get; set; }
+	public ICollection<Contribution> Contributions { get; set; } = [];
+}
+
+// Object that represents an individual project contribution
+public class Contribution
+{
+	public int Id { get; set; }
+	public DateTime Date { get; set; }
+
+	public int ProjectId { get; set; }
+	public int DeveloperId { get; set; }
+}
+
+// Object that represents a developer
+public class Developer
+{
+	public int Id { get; set; }
+	[MaxLength(50)] public required string Name { get; set; }
+	[MaxLength(100)] public required string Email { get; set; }
+}
