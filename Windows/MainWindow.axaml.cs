@@ -16,7 +16,7 @@ public partial class MainWindow : Window
 		_current = this;
 
 		// Initialize the application on the login view
-		Content = new FinancesView();
+		Content = new ProjectDetailsView();
     }
 
 	public static MainWindow GetCurrent()
@@ -42,6 +42,18 @@ public partial class MainWindow : Window
 		if (Users.IsUserAuthorized())
 		{
 			GetCurrent().Content = new ProjectsView();
+		}
+		else
+		{
+			GetCurrent().Content = new LoginView();
+		}
+	}
+
+	public static void SwitchToProjectDetailsView()
+	{
+		if (Users.IsUserAuthorized())
+		{
+			GetCurrent().Content = new ProjectDetailsView();
 		}
 		else
 		{

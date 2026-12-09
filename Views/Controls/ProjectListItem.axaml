@@ -5,7 +5,7 @@
              x:Class="SoftwareProjectManagementApp.Controls.ProjectListItem"
 			 >
 
-	<Button HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Padding="25">
+	<Button HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Padding="25" Click="OnClick">
 		<Grid ColumnDefinitions="*, *">
 			<TextBlock Text="Project Name" VerticalAlignment="Center" Classes="Paragraph" />
 			<TextBlock Grid.Column="1" Text="Status: Ongoing" VerticalAlignment="Center" 

@@ -3,12 +3,12 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 
-			 xmlns:views="using:SoftwareProjectManagementApp.Controls"
+			 xmlns:controls="using:SoftwareProjectManagementApp.Controls"
              x:Class="SoftwareProjectManagementApp.Views.ProjectsView">
 
 	<Grid RowDefinitions="60, *">
 		<!-- Navigation bar -->
-		<views:NavBar Name="NavBar" />
+		<controls:NavBar Name="NavBar" />
 
 
 		<!-- Content -->

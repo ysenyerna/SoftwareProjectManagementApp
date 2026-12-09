@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+
+	xmlns:controls="using:SoftwareProjectManagementApp.Controls"
+	x:Class="SoftwareProjectManagementApp.Views.ProjectDetailsView">
+
+
+	<Grid RowDefinitions="60,80,*">
+		<!-- Navigation bar -->
+		<controls:NavBar Name="NavBar" />
+
+		<!-- Page Header -->
+		<Border Grid.Row="1" BorderThickness="0,0,0,1" BorderBrush="Gray">
+			<TextBlock Text="Project Name - Details" Classes="Heading2" TextAlignment="Center" VerticalAlignment="Center" />
+		</Border>
+
+		<!-- Main content -->
+		<Grid Grid.Row="2" ColumnDefinitions="500,*,*">
+
+			<!-- Details area -->
+			<Border Grid.Column="0" BorderThickness="0,0,1,0" BorderBrush="Gray" Padding="18">
+				<StackPanel Spacing="30" >
+					<TextBlock Text="Details" Classes="BigText" TextAlignment="Center" />
+					<TextBlock Text="Description: This is an example project..." Classes="Paragraph" />
+					<TextBlock Text="Total Contributors: 15" Classes="Paragraph" />
+					<TextBlock Text="Total Contributions: 522" Classes="Paragraph" />
+					<TextBlock Text="Total Money Allocated: $24,302" Classes="Paragraph" />
+
+				</StackPanel>
+			</Border>
+
+			<!-- Contributions area -->
+			<Border Grid.Column="1" BorderThickness="0,0,1,0" BorderBrush="Gray">
+				<Grid RowDefinitions="70, *" >
+					<Border Grid.Row="0" BorderThickness="0,0,0,1" BorderBrush="Gray">
+						<TextBlock Text="Contributions" Classes="BigText" 
+							VerticalAlignment="Center" TextAlignment="Center" />
+					</Border>
+					<ScrollViewer Grid.Row="1">
+						<StackPanel Name="ContributionsListContainer" />
+					</ScrollViewer>
+				</Grid>
+				
+			</Border>
+
+			<!-- Financial records area -->
+			<Grid Grid.Column="2" RowDefinitions="70, *" >
+				<Border Grid.Row="0" BorderThickness="0,0,0,1" BorderBrush="Gray">
+					<TextBlock Text="Financial Records" Classes="BigText" 
+						VerticalAlignment="Center" TextAlignment="Center" />
+				</Border>
+				<ScrollViewer Grid.Row="1">
+					<StackPanel Name="FinancialRecordsListContainer" />
+				</ScrollViewer>
+			</Grid>
+		</Grid>
+
+	</Grid>
+
+</UserControl>
