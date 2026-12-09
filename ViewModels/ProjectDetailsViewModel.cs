@@ -24,6 +24,7 @@ public class ProjectDetailsViewModel
 	{
 		_view.ProjectNameLabel.Text = _project.ProjectName + " - Details";
 		_view.ProjectDescriptionLabel.Text = "Description: " + _project.Description;
+		_view.StatusLabel.Text = "Status: " + _project.Status.ToString();
 
 		using var db = new AppDbContext();
 		

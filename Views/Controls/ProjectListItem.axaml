@@ -8,7 +8,7 @@
 	<Button HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Padding="25" Click="OnClick">
 		<Grid ColumnDefinitions="*, *">
 			<TextBlock Name="ProjectNameLabel" VerticalAlignment="Center" Classes="Paragraph" />
-			<TextBlock Grid.Column="1" Text="Status: Ongoing" VerticalAlignment="Center" 
+			<TextBlock Grid.Column="1" Name="StatusLabel" VerticalAlignment="Center" 
 				HorizontalAlignment="Right" Classes="Paragraph" />
 		</Grid>
 	</Button>

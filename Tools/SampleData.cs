@@ -34,11 +34,13 @@ public static class SampleData
 		{
 			new() { ProjectName = "Community Garden App",
 				Description = "A web app for coordinating community garden plots, events, and volunteer schedules.",
+				Status = Project.ProjectStatus.Ongoing,
 				Contributions = [ 	new Contribution { Date = new DateTime(2026, 3, 4), DeveloperId = dev1.Id }, 
 									new Contribution { Date = new DateTime(2026, 3, 8), DeveloperId = dev2.Id } ]
 			},
 			new() { ProjectName = "Open Data Dashboard",
 				Description = "A dashboard that helps residents explore public data through charts and searchable reports.",
+				Status = Project.ProjectStatus.Finished,
 				Contributions = [ 	new Contribution { Date = new DateTime(2026, 3, 12), DeveloperId = dev1.Id },
 									new Contribution { Date = new DateTime(2026, 3, 15), DeveloperId = dev3.Id } ] }
 		};
@@ -55,6 +57,7 @@ public static class SampleData
 		{
 			Console.WriteLine("\nProject: " + project.ProjectName);
 			Console.WriteLine("Description: " + project.Description);
+			Console.WriteLine("Status: " + project.Status.ToString());
 			var devs = db.Developers.ToList();
 			foreach (var con in db.Contributions.ToList().Where(c => c.ProjectId == project.Id))
 			{

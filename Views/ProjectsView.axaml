@@ -23,19 +23,19 @@
 						<!-- Search filter -->
 						<Grid Grid.ColumnDefinitions="Auto, *">
 							<TextBlock Classes="Paragraph" Text="Search: " VerticalAlignment="Center" Margin="18,12,0,12" />
-							<TextBox Grid.Column="1" Classes="InputBox" Margin="12,12,18,12" />
+							<TextBox Grid.Column="1" Classes="InputBox" Margin="12,12,18,12" Text="{Binding SearchQuery}" />
 						</Grid>
 						<!-- Status filter -->
 						<TextBlock Classes="Paragraph" Text="Status: " VerticalAlignment="Center" Margin="18,12,0,6" />
-						<CheckBox  Content="Ongoing" Classes="FilterCheck" />
-						<CheckBox  Content="Finished" Classes="FilterCheck" />
-						<CheckBox  Content="Cancelled" Classes="FilterCheck" />
-						<CheckBox  Content="Paused" Classes="FilterCheck" />
+						<CheckBox  Content="Ongoing" Classes="FilterCheck" IsChecked="{Binding FilterOngoing}" />
+						<CheckBox  Content="Finished" Classes="FilterCheck" IsChecked="{Binding FilterFinished}" />
+						<CheckBox  Content="Cancelled" Classes="FilterCheck" IsChecked="{Binding FilterCancelled}" />
+						<CheckBox  Content="Paused" Classes="FilterCheck" IsChecked="{Binding FilterPaused}" />
 
 					</StackPanel>
 					<!-- Display info at the bottom of the side bar -->
 					<Border Grid.Row="1" BorderThickness="0,1,0,0" BorderBrush="Gray">
-						<TextBlock Text="5/20 projects displayed" HorizontalAlignment="Right" Padding="7" />
+						<TextBlock Name="ProjectCountLabel" HorizontalAlignment="Right" Padding="7" />
 					</Border>
 				</Grid>
 			</Border>

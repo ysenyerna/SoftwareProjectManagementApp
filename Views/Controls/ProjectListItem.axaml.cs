@@ -16,6 +16,7 @@ public partial class ProjectListItem : UserControl
 		InitializeComponent();
 		this.project = project;
 		ProjectNameLabel.Text = project.ProjectName;
+		StatusLabel.Text = "Status: " + project.Status.ToString();
 	}
 
 	private void OnClick(object? sender, RoutedEventArgs e)

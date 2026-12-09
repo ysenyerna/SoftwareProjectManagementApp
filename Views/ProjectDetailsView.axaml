@@ -26,6 +26,7 @@
 				<StackPanel Spacing="30" >
 					<TextBlock Name="ProjectDetailsLabel" Text="Details" Classes="BigText" TextAlignment="Center" />
 					<TextBlock Name="ProjectDescriptionLabel" Text="Description: " Classes="Paragraph" />
+					<TextBlock Name="StatusLabel" Text="Status: " Classes="Paragraph" />
 					<TextBlock Name="TotalContributorsLabel" Text="Total Contributors: " Classes="Paragraph" />
 					<TextBlock Name="TotalContributionsLabel" Text="Total Contributions: " Classes="Paragraph" />
 					<TextBlock Name="TotalMoneyLabel" Text="Total Money Allocated: " Classes="Paragraph" />

@@ -14,6 +14,11 @@ public class AppDbContext : DbContext
 	public DbSet<Contribution> Contributions => Set<Contribution>();
 	public DbSet<Developer> Developers => Set<Developer>();
 
+	protected override void OnModelCreating(ModelBuilder modelBuilder)
+	{
+		modelBuilder.Entity<Project>().Property(p => p.Status).
+			HasConversion<string>().HasMaxLength(20);
+	}
     protected override void OnConfiguring(DbContextOptionsBuilder options)
         => options.UseSqlite("Data Source=data/database.db");
 }
@@ -21,9 +26,11 @@ public class AppDbContext : DbContext
 // Object that represents represent a software project
 public class Project
 {
+	public enum ProjectStatus { Ongoing, Cancelled, Finished, Paused }
 	public int Id { get; set; }
 	[MaxLength(50)] public required string ProjectName { get; set; }
 	[MaxLength(300)] public required string Description { get; set; }
+	public ProjectStatus Status { get; set; }
 	public ICollection<Contribution> Contributions { get; set; } = [];
 }
 
