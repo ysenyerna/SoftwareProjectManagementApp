@@ -42,24 +42,26 @@
 						<!-- Search filter -->
 						<Grid Grid.ColumnDefinitions="Auto, *">
 							<TextBlock Classes="Paragraph" Text="Search: " VerticalAlignment="Center" Margin="18,12,0,12" />
-							<TextBox Grid.Column="1" Classes="InputBox" Margin="12,12,18,12" />
+							<TextBox Grid.Column="1" Classes="InputBox" Margin="12,12,18,12" Text="{Binding SearchQuery}" />
 						</Grid>
 
 						<!-- Amount filter -->
 						<TextBlock Classes="Paragraph" Text="Amount: " VerticalAlignment="Center" Margin="18,12,0,6" />
 						<Grid Grid.ColumnDefinitions="Auto, *">
 							<TextBlock Classes="SmallText" Text="Minimum: " VerticalAlignment="Center" Margin="24,0,0,0" />
-							<TextBox Grid.Column="1" Classes="NumberInput" Margin="12,0,18,0" HorizontalAlignment="Right" />
+							<TextBox Grid.Column="1" Classes="NumberInput" Margin="12,0,18,0" HorizontalAlignment="Right" 
+								Text="{Binding MinAmountFilter}" Name="MinAmountInput" />
 						</Grid>
 						<Grid Grid.ColumnDefinitions="Auto, *">
 							<TextBlock Classes="SmallText" Text="Maximum: " VerticalAlignment="Center" Margin="24,0,0,0" />
-							<TextBox Grid.Column="1" Classes="NumberInput" Margin="12,0,18,0" HorizontalAlignment="Right" />
+							<TextBox Grid.Column="1" Classes="NumberInput" Margin="12,0,18,0" HorizontalAlignment="Right" 
+								Text="{Binding MaxAmountFilter}" Name="MaxAmountInput" />
 						</Grid>
 
 					</StackPanel>
 					<!-- Display info at the bottom of the side bar -->
 					<Border Grid.Row="1" BorderThickness="0,1,0,0" BorderBrush="Gray">
-						<TextBlock Text="5/20 donations displayed" HorizontalAlignment="Right" Padding="7" />
+						<TextBlock Name="DonationCountLabel" HorizontalAlignment="Right" Padding="7" />
 					</Border>
 				</Grid>
 			</Border>
