@@ -3,13 +3,15 @@
 	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 
-	xmlns:views="using:SoftwareProjectManagementApp.Controls"
+	xmlns:vm="using:SoftwareProjectManagementApp.ViewModels"
+	x:DataType="vm:FinancesViewModel"
+	xmlns:controls="using:SoftwareProjectManagementApp.Controls"
 	x:Class="SoftwareProjectManagementApp.Views.FinancesView">
 
 
 	<Grid RowDefinitions="60, 180, *">
 		<!-- Navigation bar -->
-		<views:NavBar Name="NavBar" />
+		<controls:NavBar Name="NavBar" />
 
 
 		<!-- Top Content -->
@@ -17,15 +19,15 @@
 			<Grid ColumnDefinitions="*,Auto,Auto,Auto,*" ColumnSpacing="150">
 				<StackPanel Grid.Column="1" Spacing="18" VerticalAlignment="Center">
 					<TextBlock Text="Available Funds" Classes="Heading2" TextAlignment="Center" />
-					<TextBlock Text="$2,530" Classes="BigText" TextAlignment="Center" />
+					<TextBlock Name="AvailableFundsLabel" Classes="BigText" TextAlignment="Center" />
 				</StackPanel>
 				<StackPanel Grid.Column="2" Spacing="18" VerticalAlignment="Center">
 					<TextBlock Text="Total Income for&#x0a;This Month" Classes="Heading2" TextAlignment="Center" />
-					<TextBlock Text="$45,590" Classes="BigText" TextAlignment="Center" />
+					<TextBlock Name="IncomeThisMonthLabel" Classes="BigText" TextAlignment="Center" />
 				</StackPanel>
 				<StackPanel Grid.Column="3" Spacing="18" VerticalAlignment="Center">
 					<TextBlock Text="Total Amount Allocated&#x0a;To Projects" Classes="Heading2" TextAlignment="Center" />
-					<TextBlock Text="$32,290" Classes="BigText" TextAlignment="Center" />
+					<TextBlock Name="TotalAllocatedLabel" Classes="BigText" TextAlignment="Center" />
 				</StackPanel>
 			</Grid>
 		</Border>

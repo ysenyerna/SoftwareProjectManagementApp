@@ -8,8 +8,8 @@
 	<Border HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Padding="25"
 		BorderThickness="0,0,0,1" BorderBrush="Gray">
 		<Grid ColumnDefinitions="*, *">
-			<TextBlock Text="12/9/26 | Donor name - One Time Donation" VerticalAlignment="Center" Classes="Paragraph" />
-			<TextBlock Grid.Column="1" Text="$50.00" VerticalAlignment="Center" 
+			<TextBlock Name="DonationLabel" VerticalAlignment="Center" Classes="Paragraph" />
+			<TextBlock Grid.Column="1" Name="AmountLabel" VerticalAlignment="Center" 
 				HorizontalAlignment="Right" Classes="Paragraph" />
 		</Grid>
 	</Border>

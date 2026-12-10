@@ -46,6 +46,19 @@ public class ProjectDetailsViewModel
 			item.DateLabel.Text = con.Date.ToString("MM/dd/yy");
 			_view.ContributionsListContainer.Children.Add(item);
 		}
+
+		// Create financial records list
+		var financialRecords = db.FinancialAllocations.ToList().Where(r => r.ProjectId == _project.Id).OrderByDescending(r => r.Date);
+		_view.FinancialRecordsListContainer.Children.Clear();
+		foreach (var record in financialRecords)
+		{
+			var item = new FinancialAllocationListItem();
+			item.AmountLabel.Text = record.Amount.ToString("C");
+			item.DateLabel.Text = record.Date.ToString("MM/dd/yy");
+			_view.FinancialRecordsListContainer.Children.Add(item);
+		}
+		_view.TotalMoneyLabel.Text = $"Total Money Allocated: {financialRecords.Sum(c => c.Amount):C}";
+
 	}
 	
 }
