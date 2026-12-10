@@ -20,7 +20,7 @@ public partial class MainWindow : Window
 		//SampleData.DisplayDataToConsole();
 
 		// TEMP: Log in the user automatically for testing
-		Users.CurrentUser = new User() { Username = "test user", PasswordHash = [], PasswordSalt = [] };
+		//Users.CurrentUser = new User() { Username = "test user", PasswordHash = [], PasswordSalt = [] };
 
 		// Initialize the application
 		SwitchToFinancesView();
@@ -66,6 +66,13 @@ public partial class MainWindow : Window
 		{
 			GetCurrent().Content = new LoginView();
 		}
+	}
+
+	// Signs out of the current session and goes to log in view
+	public static void SignOut()
+	{
+		Users.SignOut();
+		GetCurrent().Content = new LoginView();
 	}
 
 }

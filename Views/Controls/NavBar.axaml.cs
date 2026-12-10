@@ -25,4 +25,9 @@ public partial class NavBar : UserControl
 	{
 		MainWindow.SwitchToProjectsView();
 	}
+
+	private void OnSignOutClicked(object? sender, RoutedEventArgs e)
+	{
+		MainWindow.SignOut();
+	}
 }

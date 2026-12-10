@@ -15,6 +15,12 @@ public static class Users
 		return CurrentUser != null;
 	}
 
+	// Signs out of the current session
+	public static void SignOut()
+	{
+		CurrentUser = null;
+	}
+
 	// Check if a username and password are valid
 	public static bool AuthenticateUser(string username, string password)
 	{

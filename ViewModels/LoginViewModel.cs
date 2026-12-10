@@ -1,3 +1,5 @@
+using System;
+using System.Linq;
 using System.Windows.Input;
 using SoftwareProjectManagementApp.Models;
 using SoftwareProjectManagementApp.Views;
@@ -21,6 +23,18 @@ public class LoginViewModel
 
 	private void AttemptLogin()
 	{
+		// Check if the database is valid
+		try
+		{
+			using var db = new AppDbContext();
+			db.Users.ToList();
+		}
+		catch (Exception)
+		{
+			View.SetErrorMessage("Error: Unable to access database.");
+			return;
+		}
+
 		// Authenticate the user
 		if (!Users.AuthenticateUser(User, Password))
 		{
