@@ -43,7 +43,7 @@ public class ProjectDetailsViewModel
 			var item = new ContributionListItem();
 			item.ContributorNameLabel.Text = dev.Name;
 			item.EmailLabel.Text = dev.Email;
-			item.DateLabel.Text = con.Date.ToString("dd/MM/yy");
+			item.DateLabel.Text = con.Date.ToString("MM/dd/yy");
 			_view.ContributionsListContainer.Children.Add(item);
 		}
 	}

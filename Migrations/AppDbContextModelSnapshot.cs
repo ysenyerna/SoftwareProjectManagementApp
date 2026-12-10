@@ -15,7 +15,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261209230430_AddedProjectStatus";
+    public override string LastMigrationId => "20261210000733_AddedFinancialAllocationDate";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -63,6 +63,47 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.ToTable("Developers");
+            });
+
+        modelBuilder.Entity("SoftwareProjectManagementApp.Models.Donation", b =>
+            {
+                b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER");
+
+                b.Property<float>("Amount")
+                    .HasColumnType("REAL");
+
+                b.Property<DateTime>("Date")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("DonorName")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Id");
+
+                b.ToTable("Donations");
+            });
+
+        modelBuilder.Entity("SoftwareProjectManagementApp.Models.FinancialAllocation", b =>
+            {
+                b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER");
+
+                b.Property<float>("Amount")
+                    .HasColumnType("REAL");
+
+                b.Property<DateTime>("Date")
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("ProjectId")
+                    .HasColumnType("INTEGER");
+
+                b.HasKey("Id");
+
+                b.ToTable("FinancialAllocations");
             });
 
         modelBuilder.Entity("SoftwareProjectManagementApp.Models.Project", b =>

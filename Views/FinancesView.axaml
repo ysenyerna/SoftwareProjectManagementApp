@@ -14,20 +14,20 @@
 
 		<!-- Top Content -->
 		<Border Grid.Row="1" BorderThickness="0,0,0,2" BorderBrush="Gray">
-		<Grid ColumnDefinitions="*,Auto,Auto,Auto,*" ColumnSpacing="150">
-			<StackPanel Grid.Column="1" Spacing="18" VerticalAlignment="Center">
-				<TextBlock Text="Available Funds" Classes="Heading2" TextAlignment="Center" />
-				<TextBlock Text="$2,530" Classes="BigText" TextAlignment="Center" />
-			</StackPanel>
-			<StackPanel Grid.Column="2" Spacing="18" VerticalAlignment="Center">
-				<TextBlock Text="Monthly Recurring&#x0a;Income" Classes="Heading2" TextAlignment="Center" />
-				<TextBlock Text="$32,290" Classes="BigText" TextAlignment="Center" />
-			</StackPanel>
-			<StackPanel Grid.Column="3" Spacing="18" VerticalAlignment="Center">
-				<TextBlock Text="Total Income for&#x0a;This Month" Classes="Heading2" TextAlignment="Center" />
-				<TextBlock Text="$45,590" Classes="BigText" TextAlignment="Center" />
-			</StackPanel>
-		</Grid>
+			<Grid ColumnDefinitions="*,Auto,Auto,Auto,*" ColumnSpacing="150">
+				<StackPanel Grid.Column="1" Spacing="18" VerticalAlignment="Center">
+					<TextBlock Text="Available Funds" Classes="Heading2" TextAlignment="Center" />
+					<TextBlock Text="$2,530" Classes="BigText" TextAlignment="Center" />
+				</StackPanel>
+				<StackPanel Grid.Column="2" Spacing="18" VerticalAlignment="Center">
+					<TextBlock Text="Total Income for&#x0a;This Month" Classes="Heading2" TextAlignment="Center" />
+					<TextBlock Text="$45,590" Classes="BigText" TextAlignment="Center" />
+				</StackPanel>
+				<StackPanel Grid.Column="3" Spacing="18" VerticalAlignment="Center">
+					<TextBlock Text="Total Amount Allocated&#x0a;To Projects" Classes="Heading2" TextAlignment="Center" />
+					<TextBlock Text="$32,290" Classes="BigText" TextAlignment="Center" />
+				</StackPanel>
+			</Grid>
 		</Border>
 
 		<!-- Bottom Content -->
@@ -42,10 +42,7 @@
 							<TextBlock Classes="Paragraph" Text="Search: " VerticalAlignment="Center" Margin="18,12,0,12" />
 							<TextBox Grid.Column="1" Classes="InputBox" Margin="12,12,18,12" />
 						</Grid>
-						<!-- Type filter -->
-						<TextBlock Classes="Paragraph" Text="Type: " VerticalAlignment="Center" Margin="18,12,0,6" />
-						<CheckBox  Content="Recurring Donation" Classes="FilterCheck" />
-						<CheckBox  Content="One-Time Donation" Classes="FilterCheck" />
+
 						<!-- Amount filter -->
 						<TextBlock Classes="Paragraph" Text="Amount: " VerticalAlignment="Center" Margin="18,12,0,6" />
 						<Grid Grid.ColumnDefinitions="Auto, *">

@@ -14,6 +14,10 @@ public class AppDbContext : DbContext
 	public DbSet<Contribution> Contributions => Set<Contribution>();
 	public DbSet<Developer> Developers => Set<Developer>();
 
+	// Donations and finances 
+	public DbSet<Donation> Donations => Set<Donation>();
+	public DbSet<FinancialAllocation> FinancialAllocations => Set<FinancialAllocation>();
+
 	protected override void OnModelCreating(ModelBuilder modelBuilder)
 	{
 		modelBuilder.Entity<Project>().Property(p => p.Status).
@@ -50,4 +54,22 @@ public class Developer
 	public int Id { get; set; }
 	[MaxLength(50)] public required string Name { get; set; }
 	[MaxLength(100)] public required string Email { get; set; }
+}
+
+// Object that represents a donation
+public class Donation
+{
+	public int Id { get; set; }
+	public DateTime Date { get; set; }
+	public float Amount { get; set; }
+	public required string DonorName { get; set; }
+}
+
+// Object that represents a financial allocation to a project
+public class FinancialAllocation
+{
+	public int Id { get; set; }
+	public int ProjectId { get; set; }
+	public float Amount { get; set; }
+	public DateTime Date { get; set; }
 }
